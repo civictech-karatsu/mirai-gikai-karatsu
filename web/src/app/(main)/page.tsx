@@ -3,6 +3,7 @@ import { About } from "@/components/top/about";
 
 import { Hero } from "@/components/top/hero";
 import { TeamMirai } from "@/components/top/team-mirai";
+import { siteConfig } from "@/config/site.config";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import { BillDisclaimer } from "@/features/bills/client/components/bill-detail/bill-disclaimer";
 import { BillsByTagSection } from "@/features/bills/server/components/bills-by-tag-section";
@@ -11,9 +12,9 @@ import { PreviousSessionSection } from "@/features/bills/server/components/previ
 import { loadHomeData } from "@/features/bills/server/loaders/load-home-data";
 import type { BillWithContent } from "@/features/bills/shared/types";
 import { HomeChatClient } from "@/features/chat/client/components/home-chat-client";
-import { siteConfig } from "@/config/site.config";
-import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
 import { CurrentCouncilSession } from "@/features/council-sessions/client/components/current-council-session";
+import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
+import { ElectionBanner } from "@/features/election/server/components/election-banner";
 import { getJapanTime } from "@/lib/utils/date";
 
 export default async function Home() {
@@ -40,6 +41,9 @@ export default async function Home() {
   return (
     <>
       <Hero />
+
+      {/* 選挙特設ページへの導線 */}
+      <ElectionBanner />
 
       {/* 本日の定例会セクション */}
       <CurrentCouncilSession session={currentSession} />
