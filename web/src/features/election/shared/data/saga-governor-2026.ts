@@ -80,7 +80,7 @@ export const WITHDRAWN: WithdrawnPerson[] = [
     title: "元佐賀県職員",
     announcedAt: "2026-10-05",
     withdrewAt: "2026-11-11",
-    note: "立候補を取りやめ、吉田ゆかり氏の支持を表明（サガテレビ）",
+    note: "立候補を取りやめました",
   },
 ];
 
