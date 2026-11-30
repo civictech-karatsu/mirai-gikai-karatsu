@@ -37,6 +37,8 @@ export type Candidate = {
   announcedAt: string;
   /** 表明日の出典の媒体名 */
   announcedSource: string;
+  /** 告示日の届出順（1 始まり）。告示後に入力する。全員分そろうと届出順で並ぶ（orderCandidates） */
+  filingOrder?: number;
   websiteUrl: string;
   sns: SnsChannel[];
 };

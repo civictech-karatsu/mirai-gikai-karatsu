@@ -11,12 +11,25 @@ const schedule: ElectionSchedule = {
 };
 
 describe("buildCampaignCalendar", () => {
-  const days = buildCampaignCalendar(schedule, "2026-12-10");
+  const weeks = buildCampaignCalendar(schedule, "2026-12-10");
+  const days = weeks.flat();
 
-  it("告示の週の日曜から投票日の週の土曜までを並べる", () => {
+  it("告示の週の日曜から投票日の週の土曜までを、7日ずつの週で並べる", () => {
+    expect(weeks).toHaveLength(4);
+    for (const week of weeks) {
+      expect(week).toHaveLength(7);
+    }
     expect(days[0].date).toBe("2026-11-29");
     expect(days.at(-1)?.date).toBe("2026-12-26");
-    expect(days).toHaveLength(28);
+  });
+
+  it("投票日が日曜でなくても、その週の土曜まで含める", () => {
+    const saturdayVote = buildCampaignCalendar(
+      { ...schedule, voteDate: "2026-12-16" },
+      "2026-12-10"
+    );
+    expect(saturdayVote).toHaveLength(3);
+    expect(saturdayVote.at(-1)?.at(-1)?.date).toBe("2026-12-19");
   });
 
   it("告示・期日前投票・投票日を区別する", () => {

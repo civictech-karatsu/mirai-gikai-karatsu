@@ -1,5 +1,5 @@
 import type { CalendarDay, CalendarDayKind, ElectionSchedule } from "../types";
-import { parseDateString } from "./jst-date";
+import { daysBetween, parseDateString } from "./jst-date";
 
 function getDayKind(date: string, schedule: ElectionSchedule): CalendarDayKind {
   if (date === schedule.kokujiDate) return "kokuji";
@@ -13,29 +13,44 @@ function getDayKind(date: string, schedule: ElectionSchedule): CalendarDayKind {
   return "none";
 }
 
+const DAYS_PER_WEEK = 7;
+
 /**
- * 告示日の週から投票日の週までを、日曜はじまりのカレンダーの日の並びにする。
- * 戻り値の長さは常に 7 の倍数。
+ * 告示日の週から投票日の週までを、日曜はじまりの週ごとの並びにする。
+ * 各週は必ず 7 日ぶん持つ。
  */
 export function buildCampaignCalendar(
   schedule: ElectionSchedule,
   today: string
-): CalendarDay[] {
-  const start = parseDateString(schedule.kokujiDate);
-  start.setUTCDate(start.getUTCDate() - start.getUTCDay());
-  const end = parseDateString(schedule.voteDate);
-  end.setUTCDate(end.getUTCDate() + (6 - end.getUTCDay()));
+): CalendarDay[][] {
+  const kokuji = parseDateString(schedule.kokujiDate);
+  const firstSunday = addDays(kokuji, -kokuji.getUTCDay());
+  const weekCount =
+    Math.floor(
+      daysBetween(toDateString(firstSunday), schedule.voteDate) / DAYS_PER_WEEK
+    ) + 1;
 
-  const days: CalendarDay[] = [];
-  for (const d = start; d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
-    const date = d.toISOString().slice(0, 10);
-    days.push({
-      date,
-      month: d.getUTCMonth() + 1,
-      day: d.getUTCDate(),
-      kind: getDayKind(date, schedule),
-      isToday: date === today,
-    });
-  }
-  return days;
+  return Array.from({ length: weekCount }, (_, week) =>
+    Array.from({ length: DAYS_PER_WEEK }, (_, weekday) => {
+      const d = addDays(firstSunday, week * DAYS_PER_WEEK + weekday);
+      const date = toDateString(d);
+      return {
+        date,
+        month: d.getUTCMonth() + 1,
+        day: d.getUTCDate(),
+        kind: getDayKind(date, schedule),
+        isToday: date === today,
+      };
+    })
+  );
+}
+
+function addDays(base: Date, days: number): Date {
+  const d = new Date(base);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d;
+}
+
+function toDateString(d: Date): string {
+  return d.toISOString().slice(0, 10);
 }

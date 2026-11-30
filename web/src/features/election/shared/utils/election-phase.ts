@@ -26,8 +26,3 @@ export function getElectionPhase(
 export function getCandidateNoun(phase: ElectionPhase): string {
   return phase === "before-kokuji" ? "立候補予定者" : "候補者";
 }
-
-/** 並び順のラベル。告示前は表明順、告示後は届出順で固定する。 */
-export function getOrderLabel(phase: ElectionPhase): string {
-  return phase === "before-kokuji" ? "表明順" : "届出順";
-}

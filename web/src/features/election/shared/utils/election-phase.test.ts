@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  getCandidateNoun,
-  getElectionPhase,
-  getOrderLabel,
-} from "./election-phase";
+import { getCandidateNoun, getElectionPhase } from "./election-phase";
 
 const schedule = {
   kokujiDate: "2026-12-03",
@@ -36,14 +32,13 @@ describe("getElectionPhase", () => {
   });
 });
 
-describe("getCandidateNoun / getOrderLabel", () => {
-  it("告示前は立候補予定者・表明順", () => {
+describe("getCandidateNoun", () => {
+  it("告示前は立候補予定者", () => {
     expect(getCandidateNoun("before-kokuji")).toBe("立候補予定者");
-    expect(getOrderLabel("before-kokuji")).toBe("表明順");
   });
 
-  it("告示後は候補者・届出順", () => {
+  it("告示後・投票後は候補者", () => {
     expect(getCandidateNoun("campaigning")).toBe("候補者");
-    expect(getOrderLabel("after-vote")).toBe("届出順");
+    expect(getCandidateNoun("after-vote")).toBe("候補者");
   });
 });

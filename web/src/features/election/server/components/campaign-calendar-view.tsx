@@ -28,7 +28,7 @@ const LEGEND: { kind: CalendarDayKind; text: string }[] = [
 
 /** 告示から投票日までを、日曜はじまりのカレンダーで色分けして見せる */
 export function CampaignCalendarView({ schedule, today }: Props) {
-  const days = buildCampaignCalendar(schedule, today);
+  const weeks = buildCampaignCalendar(schedule, today);
 
   return (
     <div>
@@ -48,9 +48,7 @@ export function CampaignCalendarView({ schedule, today }: Props) {
           </tr>
         </thead>
         <tbody>
-          {Array.from({ length: days.length / 7 }, (_, week) =>
-            days.slice(week * 7, week * 7 + 7)
-          ).map((week) => (
+          {weeks.map((week) => (
             <tr key={week[0].date}>
               {week.map((day, i) => {
                 const style = DAY_STYLE[day.kind];
