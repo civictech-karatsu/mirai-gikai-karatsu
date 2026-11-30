@@ -107,6 +107,12 @@
   /* Gradient endpoints */
   --color-mirai-gradient-start: #9fe0e8;
   --color-mirai-gradient-end: #edf3f1;
+
+  /* 選挙特設ページの日程カレンダー（唐津ロゴの朝日の金・ティールに合わせる） */
+  --color-election-early-voting: #d4eef1;
+  --color-election-vote: #f7c948;
+  --color-election-vote-deep: #b98a14;
+  --color-election-today: #f97316;
 }
 
 :root {

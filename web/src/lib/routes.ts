@@ -40,6 +40,9 @@ export const routes = {
   // ── 定例会セッション ────────────────────────────────
   sessionBills: (slug: string) => `/sessions/${slug}/bills` as const,
 
+  // ── 選挙特設ページ ──────────────────────────────────
+  electionSagaGovernor2026: () => "/election/saga-governor-2026" as const,
+
   // ── その他 ────────────────────────────────────────
   faq: () => "/faq" as const,
 } as const;
