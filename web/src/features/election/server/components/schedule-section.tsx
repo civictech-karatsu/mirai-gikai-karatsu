@@ -23,7 +23,7 @@ export function ScheduleSection({
   return (
     <section className="flex flex-col gap-5">
       <SectionHeading
-        eyebrow="02 — SCHEDULE"
+        eyebrow="03 — SCHEDULE"
         title="選挙のスケジュール"
         description={`告示から投票日までは${campaignDays}日間。期日前投票は告示の翌日から投票日の前日まで、毎日できます。`}
       />

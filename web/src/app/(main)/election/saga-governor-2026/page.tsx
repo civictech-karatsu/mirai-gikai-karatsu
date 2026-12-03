@@ -7,7 +7,7 @@ import { getElectionPageData } from "@/features/election/server/loaders/get-elec
 export const metadata: Metadata = {
   title: `佐賀県知事選挙 2026 | ${siteConfig.siteName}`,
   description:
-    "2026年12月20日投票の佐賀県知事選挙。立候補を表明している人の公式サイト・SNSと、選挙の日程をまとめています。非公式サイトによる整理で、評価や推薦は行いません。",
+    "2026年12月20日投票の佐賀県知事選挙。候補者の公式サイト・SNS、争点ごとの発言の比較、選挙の日程をまとめています。非公式サイトによる整理で、評価や推薦は行いません。",
 };
 
 /**

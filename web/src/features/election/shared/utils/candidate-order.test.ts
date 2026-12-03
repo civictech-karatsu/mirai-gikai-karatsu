@@ -20,6 +20,8 @@ function candidate(
     filingOrder,
     websiteUrl: "https://example.com/",
     sns: [],
+    // 並び順の判定には使わない
+    positions: {} as Candidate["positions"],
   };
 }
 
