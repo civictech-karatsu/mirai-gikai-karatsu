@@ -34,8 +34,28 @@ jobs:
       - name: Run TypeScript type checking
         run: pnpm run typecheck
 
+      # Google Fonts（next/font/google）の取得がまれに一時的に失敗してビルドが落ちるため、
+      # その失敗のときだけ最大3回まで再実行する。それ以外のビルドエラーは再実行しない。
+      # 判定に "next/font/google" を使うと layout.tsx の import 行が出るだけの型エラーなども
+      # 拾ってしまうため、フォント取得の失敗に特有のメッセージで判定する
       - name: Run build
-        run: pnpm run build
+        run: |
+          set -o pipefail
+          max_attempts=3
+          log="$RUNNER_TEMP/build.log"
+          for attempt in $(seq 1 "$max_attempts"); do
+            if pnpm run build 2>&1 | tee "$log"; then
+              exit 0
+            fi
+            if ! grep -qE "NextFontGoogleFontFileReplacer|from Google Fonts" "$log"; then
+              exit 1
+            fi
+            if [ "$attempt" -lt "$max_attempts" ]; then
+              echo "::warning::Google Fonts の取得に失敗したため再実行します（${attempt}/${max_attempts}）"
+              sleep 15
+            fi
+          done
+          exit 1
         env:
           NEXT_PUBLIC_SUPABASE_URL: http://localhost:54321
           NEXT_PUBLIC_SUPABASE_ANON_KEY: dummy-anon-key-for-build-check
