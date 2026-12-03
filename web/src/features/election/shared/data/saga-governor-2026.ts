@@ -5,6 +5,10 @@ import type {
   TimelineEvent,
   WithdrawnPerson,
 } from "../types";
+import {
+  YAMAGUCHI_POSITIONS,
+  YOSHIDA_POSITIONS,
+} from "./saga-governor-2026-issues";
 
 /**
  * 2026年 佐賀県知事選挙のデータ。
@@ -53,6 +57,7 @@ export const CANDIDATES: Candidate[] = [
       { kind: "TikTok", url: "https://www.tiktok.com/@yukari_saga" },
       { kind: "Threads", url: "https://www.threads.com/@yukari_saga_" },
     ],
+    positions: YOSHIDA_POSITIONS,
   },
   {
     id: "yamaguchi-yoshinori",
@@ -73,6 +78,7 @@ export const CANDIDATES: Candidate[] = [
         url: "https://www.facebook.com/yamaguchi.yoshinori.official",
       },
     ],
+    positions: YAMAGUCHI_POSITIONS,
   },
 ];
 

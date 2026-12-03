@@ -8,16 +8,18 @@ import {
   TIMELINE,
   WITHDRAWN,
 } from "../../shared/data/saga-governor-2026";
+import { ISSUES } from "../../shared/data/saga-governor-2026-issues";
 import { getCandidateNoun } from "../../shared/utils/election-phase";
 import type { ElectionPageData } from "../loaders/get-election-page-data";
 import { CandidatesSection } from "./candidates-section";
 import { ElectionAboutSection } from "./election-about-section";
 import { ElectionHero } from "./election-hero";
+import { IssuesSection } from "./issues-section";
 import { ScheduleSection } from "./schedule-section";
 
 /**
  * 佐賀県知事選挙の特設ページ。
- * 立候補予定者の公式サイト・SNSへの導線と、日程の可視化だけを扱う（MVP）。
+ * 候補者の公式サイト・SNSへの導線、争点ごとの比較、日程の可視化を扱う。
  */
 export function ElectionTopView(data: ElectionPageData) {
   const candidateNoun = getCandidateNoun(data.phase);
@@ -33,6 +35,11 @@ export function ElectionTopView(data: ElectionPageData) {
         phase={data.phase}
         candidates={CANDIDATES}
         withdrawn={WITHDRAWN}
+      />
+      <IssuesSection
+        phase={data.phase}
+        candidates={CANDIDATES}
+        issues={ISSUES}
       />
       <ScheduleSection
         schedule={ELECTION_SCHEDULE}

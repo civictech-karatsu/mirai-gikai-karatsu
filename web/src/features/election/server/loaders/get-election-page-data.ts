@@ -1,7 +1,9 @@
 import "server-only";
 import { ELECTION_SCHEDULE } from "../../shared/data/saga-governor-2026";
-import type { ElectionPhase } from "../../shared/types";
+import { ISSUES } from "../../shared/data/saga-governor-2026-issues";
+import type { ElectionPhase, Issue } from "../../shared/types";
 import { getElectionPhase } from "../../shared/utils/election-phase";
+import { findIssue } from "../../shared/utils/issue";
 import { daysBetween, toJstDateString } from "../../shared/utils/jst-date";
 
 export type ElectionPageData = {
@@ -21,4 +23,21 @@ export function getElectionPageData(now: Date = new Date()): ElectionPageData {
     daysToVote: daysBetween(today, ELECTION_SCHEDULE.voteDate),
     daysToKokuji: daysBetween(today, ELECTION_SCHEDULE.kokujiDate),
   };
+}
+
+export type IssuePageData = {
+  issue: Issue;
+  phase: ElectionPhase;
+};
+
+/** 分野別の比較ページのデータ。存在しない issueId なら null */
+export function getIssuePageData(
+  issueId: string,
+  now: Date = new Date()
+): IssuePageData | null {
+  const issue = findIssue(ISSUES, issueId);
+  if (!issue) {
+    return null;
+  }
+  return { issue, phase: getElectionPhase(now, ELECTION_SCHEDULE) };
 }

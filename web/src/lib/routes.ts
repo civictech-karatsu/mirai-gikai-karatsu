@@ -6,6 +6,8 @@
  * 新しいページを追加したらここにもルートを追加し、テストを通すこと。
  */
 
+import type { IssueId } from "@/features/election/shared/types";
+
 export const routes = {
   // ── 静的ルート ──────────────────────────────────────
   home: () => "/" as const,
@@ -42,6 +44,8 @@ export const routes = {
 
   // ── 選挙特設ページ ──────────────────────────────────
   electionSagaGovernor2026: () => "/election/saga-governor-2026" as const,
+  electionSagaGovernor2026Issue: (issueId: IssueId) =>
+    `/election/saga-governor-2026/issues/${issueId}` as const,
 
   // ── その他 ────────────────────────────────────────
   faq: () => "/faq" as const,
