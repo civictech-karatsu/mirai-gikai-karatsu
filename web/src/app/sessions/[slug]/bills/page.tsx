@@ -1,11 +1,12 @@
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { getBillsByCouncilSession } from "@/features/bills/server/loaders/get-bills-by-council-session";
 import { getComingSoonBillsBySession } from "@/features/bills/server/loaders/get-coming-soon-bills-by-session";
 import { CouncilSessionBillList } from "@/features/council-sessions/client/components/council-session-bill-list";
 import { getCouncilSessionBySlug } from "@/features/council-sessions/server/loaders/get-council-session-by-slug";
+import { routes } from "@/lib/routes";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: Props) {
   return {
     title: `${session.name}の議案一覧 | ${siteConfig.siteName}`,
     description: `${session.name}（${session.start_date}〜${session.end_date}）に上程された議案の一覧です。`,
+    alternates: { canonical: routes.sessionBills(slug) },
   };
 }
 

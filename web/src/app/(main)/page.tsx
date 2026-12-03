@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Container } from "@/components/layouts/container";
 import { About } from "@/components/top/about";
 
@@ -15,7 +16,18 @@ import { HomeChatClient } from "@/features/chat/client/components/home-chat-clie
 import { CurrentCouncilSession } from "@/features/council-sessions/client/components/current-council-session";
 import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
 import { ElectionBanner } from "@/features/election/server/components/election-banner";
+import { env } from "@/lib/env";
 import { getJapanTime } from "@/lib/utils/date";
+
+/**
+ * vercel.app など公開ドメイン以外で見つかっても、公開ドメイン側を正とする。
+ * routes.home()（"/"）だと末尾スラッシュ付きの URL になり、スラッシュなしへ
+ * リダイレクトされてしまうため、サイトマップと同じ絶対 URL を文字列で渡す
+ * （URL オブジェクトだと Next.js が現在のパスで解決し直してしまう）
+ */
+export const metadata: Metadata = {
+  alternates: { canonical: env.webUrl },
+};
 
 export default async function Home() {
   const { billsByTag, featuredBills, previousSessionData, activeSessionSlug } =

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Container } from "@/components/layouts/container";
 import {
   LegalList,
   LegalPageLayout,
@@ -6,12 +7,13 @@ import {
   LegalSectionTitle,
   LegalSubSectionTitle,
 } from "@/components/layouts/legal-page-layout";
-import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
+import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: `利用規約 | ${siteConfig.siteName}`,
   description: `${siteConfig.siteName}の利用規約`,
+  alternates: { canonical: routes.terms() },
 };
 
 export default function TermsPage() {

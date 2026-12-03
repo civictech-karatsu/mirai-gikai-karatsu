@@ -7,10 +7,12 @@ import {
   LegalSectionTitle,
 } from "@/components/layouts/legal-page-layout";
 import { siteConfig } from "@/config/site.config";
+import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: `プライバシーポリシー | ${siteConfig.siteName}`,
   description: `${siteConfig.siteName}のプライバシーポリシー`,
+  alternates: { canonical: routes.privacy() },
 };
 
 export default function PrivacyPage() {
