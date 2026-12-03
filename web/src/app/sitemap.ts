@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getBills } from "@/features/bills/server/loaders/get-bills";
+import { ISSUES } from "@/features/election/shared/data/saga-governor-2026-issues";
+import { buildElectionSitemapPaths } from "@/features/election/shared/utils/election-sitemap";
 import { env } from "@/lib/env";
 import { routes } from "@/lib/routes";
 
@@ -16,6 +18,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  const electionUrls = buildElectionSitemapPaths(ISSUES).map((path) => ({
+    url: `${baseUrl}${path}`,
+    lastModified: new Date(),
+    changeFrequency: "daily" as const,
+    priority: 0.8,
+  }));
+
   return [
     {
       url: baseUrl,
@@ -24,5 +33,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     },
     ...billUrls,
+    ...electionUrls,
   ];
 }

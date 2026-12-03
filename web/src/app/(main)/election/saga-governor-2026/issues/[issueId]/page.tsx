@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site.config";
 import { IssueCompareView } from "@/features/election/server/components/issue-compare-view";
 import { getIssuePageData } from "@/features/election/server/loaders/get-election-page-data";
 import { ISSUES } from "@/features/election/shared/data/saga-governor-2026-issues";
+import { routes } from "@/lib/routes";
 
 type Props = {
   params: Promise<{ issueId: string }>;
@@ -29,6 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${data.issue.label} | 佐賀県知事選挙 2026 | ${siteConfig.siteName}`,
     description: `佐賀県知事選挙の${data.issue.label}について、各候補者の公式サイトと報道での発言を並べて整理しています。非公式サイトによる整理で、評価や推薦は行いません。`,
+    alternates: {
+      canonical: routes.electionSagaGovernor2026Issue(data.issue.id),
+    },
   };
 }
 
