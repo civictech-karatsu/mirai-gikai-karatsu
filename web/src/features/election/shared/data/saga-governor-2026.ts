@@ -15,7 +15,7 @@ import type {
  * - 内容を見直したら CHECKED_AT を更新する
  */
 
-export const CHECKED_AT = "2026-11-30";
+export const CHECKED_AT = "2026-12-03";
 
 export const ELECTION_SCHEDULE: ElectionSchedule = {
   kokujiDate: "2026-12-03",
@@ -36,6 +36,7 @@ export const CANDIDATES: Candidate[] = [
     title: "元航空自衛官（1等空佐）",
     announcedAt: "2026-06-15",
     announcedSource: "朝日新聞",
+    filingOrder: 2,
     websiteUrl: "https://yukari-saga.jp/",
     sns: [
       { kind: "X", url: "https://x.com/yukari490227" },
@@ -63,6 +64,7 @@ export const CANDIDATES: Candidate[] = [
     title: "佐賀県知事（3期）",
     announcedAt: "2026-06-17",
     announcedSource: "朝日新聞",
+    filingOrder: 1,
     websiteUrl: "https://www.yamaguchi-yoshinori.jp/main/",
     sns: [
       { kind: "Instagram", url: "https://www.instagram.com/yoshinorinext/" },
@@ -97,7 +99,7 @@ export const TIMELINE: TimelineEvent[] = [
   {
     date: ELECTION_SCHEDULE.kokujiDate,
     label: "告示（立候補の届出）",
-    note: "選挙運動はこの日から",
+    note: "選挙運動はこの日から。2人が届け出",
     isKey: true,
   },
   {
@@ -129,5 +131,15 @@ export const SOURCES: SourceLink[] = [
   {
     label: "KBC「佐賀県知事選挙立候補者説明会に3陣営が出席」",
     url: "https://kbc.co.jp/news/article.php?id=18476747&ymd=2026-11-09",
+  },
+  {
+    label:
+      "佐賀新聞「現職の山口祥義氏、新人の吉田ゆかり氏が届け出 佐賀県知事選が告示」",
+    url: "https://www.saga-s.co.jp/articles/-/1842661",
+  },
+  {
+    label:
+      "KBC「佐賀県知事選告示 現職と新人の2人が届け出 20日投開票」（Yahoo!ニュース）",
+    url: "https://news.yahoo.co.jp/articles/a6b317ca3e5170104d713b6452f500e0ca80008f",
   },
 ];
