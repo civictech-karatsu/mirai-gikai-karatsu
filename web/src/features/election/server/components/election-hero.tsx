@@ -31,7 +31,11 @@ function Countdown({
   daysToKokuji,
 }: Pick<Props, "phase" | "daysToVote" | "daysToKokuji">) {
   if (phase === "after-vote") {
-    return <p className="text-sm font-bold">投票は終了しました。</p>;
+    return (
+      <p className="text-sm font-bold">
+        投票は終了しました。開票結果をこのすぐ下にまとめています。
+      </p>
+    );
   }
   if (daysToVote === 0) {
     return <p className="text-lg font-bold">今日が投票日です。</p>;

@@ -8,7 +8,7 @@ import { routes } from "@/lib/routes";
 export const metadata: Metadata = {
   title: `佐賀県知事選挙 2026 | ${siteConfig.siteName}`,
   description:
-    "2026年12月20日投票の佐賀県知事選挙。候補者の公式サイト・SNS、争点ごとの発言の比較、選挙の日程をまとめています。非公式サイトによる整理で、評価や推薦は行いません。",
+    "2026年12月20日投票の佐賀県知事選挙。開票結果、候補者の公式サイト・SNS、争点ごとの発言の比較、選挙の日程をまとめています。非公式サイトによる整理で、評価や推薦は行いません。",
   alternates: { canonical: routes.electionSagaGovernor2026() },
 };
 
