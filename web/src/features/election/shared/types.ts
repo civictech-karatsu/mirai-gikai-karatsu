@@ -148,3 +148,38 @@ export type CalendarDay = {
   kind: CalendarDayKind;
   isToday: boolean;
 };
+
+/** 候補者1人分の得票。得票率は選管・報道の公表値をそのまま持つ（こちらで計算し直さない） */
+export type CandidateVotes = {
+  /** Candidate.id */
+  candidateId: string;
+  votes: number;
+  /** 得票率（%）。"55.58" なら 55.58 */
+  rate: number;
+};
+
+/** ある区域（県全体・市町）の投票と開票の結果 */
+export type AreaResult = {
+  /** "佐賀県全体" "唐津市" など */
+  area: string;
+  /** 当日の有権者数 */
+  electorate: number;
+  voters: number;
+  /** 投票率（%） */
+  turnout: number;
+  invalidVotes: number;
+  candidates: CandidateVotes[];
+};
+
+export type ElectionResult = {
+  /** 当選者の Candidate.id */
+  electedId: string;
+  /** 開票の確定日時（日本時間）。"2026-12-20T23:25:00+09:00" 形式 */
+  confirmedAt: string;
+  prefecture: AreaResult;
+  /** 唐津市など、県全体とは別に載せる市町 */
+  municipalities: AreaResult[];
+  /** 市町別でどの候補者が上回ったか。事実だけを短く書く */
+  municipalityNote: string;
+  sources: SourceLink[];
+};

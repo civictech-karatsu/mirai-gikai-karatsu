@@ -1,5 +1,6 @@
 import type {
   Candidate,
+  ElectionResult,
   ElectionSchedule,
   SourceLink,
   TimelineEvent,
@@ -19,7 +20,7 @@ import {
  * - 内容を見直したら CHECKED_AT を更新する
  */
 
-export const CHECKED_AT = "2026-12-03";
+export const CHECKED_AT = "2026-12-22";
 
 export const ELECTION_SCHEDULE: ElectionSchedule = {
   kokujiDate: "2026-12-03",
@@ -149,3 +150,52 @@ export const SOURCES: SourceLink[] = [
     url: "https://news.yahoo.co.jp/articles/a6b317ca3e5170104d713b6452f500e0ca80008f",
   },
 ];
+
+/**
+ * 開票結果（12月20日 23時25分確定）。
+ * 数字は県選管の確定値と佐賀新聞の開票速報で照合したもの。得票率は公表値をそのまま載せる
+ */
+export const RESULT: ElectionResult = {
+  electedId: "yamaguchi-yoshinori",
+  confirmedAt: "2026-12-20T23:25:00+09:00",
+  prefecture: {
+    area: "佐賀県全体",
+    electorate: 645_475,
+    voters: 326_801,
+    turnout: 50.63,
+    invalidVotes: 1_700,
+    candidates: [
+      { candidateId: "yamaguchi-yoshinori", votes: 180_675, rate: 55.58 },
+      { candidateId: "yoshida-yukari", votes: 144_424, rate: 44.42 },
+    ],
+  },
+  municipalities: [
+    {
+      area: "唐津市",
+      electorate: 92_758,
+      voters: 43_557,
+      turnout: 46.96,
+      invalidVotes: 241,
+      candidates: [
+        { candidateId: "yamaguchi-yoshinori", votes: 23_006, rate: 53.11 },
+        { candidateId: "yoshida-yukari", votes: 20_310, rate: 46.89 },
+      ],
+    },
+  ],
+  municipalityNote:
+    "20市町のうち、吉田ゆかり氏が上回ったのは嬉野市と武雄市、山口祥義氏が上回ったのは残りの18市町でした。",
+  sources: [
+    {
+      label: "佐賀県選挙管理委員会「投票結果（確定）」",
+      url: "https://www.pref.saga.lg.jp/kiji003122225/index.html",
+    },
+    {
+      label: "佐賀県選挙管理委員会「開票結果（確定）」",
+      url: "https://www.pref.saga.lg.jp/kiji003122235/index.html",
+    },
+    {
+      label: "佐賀新聞「佐賀県知事選 開票速報」",
+      url: "https://www.saga-s.co.jp/feature/election/saga-governor",
+    },
+  ],
+};
