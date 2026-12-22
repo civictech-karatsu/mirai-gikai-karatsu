@@ -3,15 +3,27 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/layouts/container";
 import { routes } from "@/lib/routes";
-import { ELECTION_SCHEDULE } from "../../shared/data/saga-governor-2026";
+import {
+  ELECTION_SCHEDULE,
+  TOP_ARCHIVE_BANNER_END_DATE,
+} from "../../shared/data/saga-governor-2026";
 import { getCandidateNoun } from "../../shared/utils/election-phase";
 import { formatMonthDayJa } from "../../shared/utils/jst-date";
+import { getTopBannerVariant } from "../../shared/utils/top-banner";
 import { getElectionPageData } from "../loaders/get-election-page-data";
 
-/** TOPページに置く特設ページへの導線。投票が終わったらアーカイブとして小さく出す */
+/**
+ * TOPページに置く特設ページへの導線。
+ * 投票が終わったらアーカイブとして小さく出し、期限を過ぎたら出さない
+ */
 export function ElectionBanner() {
-  const { phase, daysToVote } = getElectionPageData();
-  if (phase === "after-vote") {
+  const now = new Date();
+  const { phase, daysToVote } = getElectionPageData(now);
+  const variant = getTopBannerVariant(now, phase, TOP_ARCHIVE_BANNER_END_DATE);
+  if (variant === "hidden") {
+    return null;
+  }
+  if (variant === "archive") {
     return <ElectionArchiveBanner />;
   }
 
@@ -61,7 +73,7 @@ export function ElectionBanner() {
 function ElectionArchiveBanner() {
   return (
     <Container className="pt-4">
-      {/* 投票後はフェーズが変わらないので、通常どおり prefetch してよい */}
+      {/* リンク先の特設ページは投票後に表示が切り替わらないので、prefetch してよい */}
       <Link
         href={routes.electionSagaGovernor2026()}
         className="flex items-center justify-between gap-4 rounded-[14px] border border-mirai-border-muted bg-card p-4 transition-colors hover:bg-mirai-surface-muted"
