@@ -30,6 +30,12 @@ export const ELECTION_SCHEDULE: ElectionSchedule = {
   voteClosesAt: "2026-12-20T20:00:00+09:00",
 };
 
+/**
+ * TOPページのアーカイブ導線を出すのはこの日の前日まで（日本時間）。
+ * 新しい任期が始まる頃を目安にし、以降はフッターのリンクだけ残す
+ */
+export const TOP_ARCHIVE_BANNER_END_DATE = "2027-01-10";
+
 export const CANDIDATES: Candidate[] = [
   {
     id: "yoshida-yukari",

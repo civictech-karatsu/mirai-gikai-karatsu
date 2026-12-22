@@ -18,6 +18,10 @@ export const primaryLinks: FooterLink[] = [
     label: "TOP",
     href: routes.home(),
   },
+  {
+    label: "佐賀県知事選挙 2026（アーカイブ）",
+    href: routes.electionSagaGovernor2026(),
+  },
   ...(siteConfig.externalLinks.aboutNote
     ? [
         {
