@@ -8,11 +8,11 @@ import { getCandidateNoun } from "../../shared/utils/election-phase";
 import { formatMonthDayJa } from "../../shared/utils/jst-date";
 import { getElectionPageData } from "../loaders/get-election-page-data";
 
-/** TOPページに置く特設ページへの導線。投票が終わったら出さない */
+/** TOPページに置く特設ページへの導線。投票が終わったらアーカイブとして小さく出す */
 export function ElectionBanner() {
   const { phase, daysToVote } = getElectionPageData();
   if (phase === "after-vote") {
-    return null;
+    return <ElectionArchiveBanner />;
   }
 
   return (
@@ -53,6 +53,31 @@ export function ElectionBanner() {
             </span>
           </span>
         </span>
+      </Link>
+    </Container>
+  );
+}
+
+function ElectionArchiveBanner() {
+  return (
+    <Container className="pt-4">
+      {/* 投票後はフェーズが変わらないので、通常どおり prefetch してよい */}
+      <Link
+        href={routes.electionSagaGovernor2026()}
+        className="flex items-center justify-between gap-4 rounded-[14px] border border-mirai-border-muted bg-card p-4 transition-colors hover:bg-mirai-surface-muted"
+      >
+        <span className="min-w-0">
+          <span className="inline-block rounded-[5px] border border-mirai-border-muted px-2 py-0.5 text-[11px] font-bold tracking-[0.1em] text-mirai-text-secondary">
+            アーカイブ
+          </span>
+          <span className="mt-1.5 block font-bold leading-snug text-mirai-text">
+            佐賀県知事選挙 2026
+          </span>
+          <span className="mt-1 block text-xs leading-[1.8] text-mirai-text-secondary">
+            開票結果と、候補者の公式サイト・争点ごとの発言・日程の記録
+          </span>
+        </span>
+        <ArrowRight className="size-5 shrink-0 text-mirai-text-secondary" />
       </Link>
     </Container>
   );

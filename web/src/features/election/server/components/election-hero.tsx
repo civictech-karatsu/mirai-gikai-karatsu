@@ -33,7 +33,7 @@ function Countdown({
   if (phase === "after-vote") {
     return (
       <p className="text-sm font-bold">
-        投票は終了しました。開票結果をこのすぐ下にまとめています。
+        投票は終了しました。このページは記録として残しています。開票結果はこのすぐ下にまとめています。
       </p>
     );
   }
